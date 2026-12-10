@@ -87,6 +87,25 @@ details p{padding-bottom:1rem;color:var(--muted)}
 .steps [aria-pressed=true]{background:var(--accent);color:var(--on)}
 .panel{background:var(--panel);border-left:5px solid var(--accent);border-radius:1rem;padding:1.5rem}
 @media(max-width:40rem){.steps{grid-template-columns:1fr 1fr}}
+.fold{margin-top:1rem}
+#flowmore{display:none}
+@media(max-width:40rem){
+.flow:not(.all)>div:nth-child(n+5){display:none}
+#flowmore{display:inline-block;margin-top:.75rem}
+.bento>.svc{grid-column:span 3;padding:1.1rem;overflow-wrap:anywhere}
+.bento>.svc:last-child{grid-column:span 6}
+}
+section{padding:.5rem 0}
+.sec>summary h2{display:inline;margin:0}
+.sec>summary{margin-bottom:.75rem}
+.wa{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:5;background:#25d366;color:#08240f;font-weight:600;text-decoration:none;padding:.7rem 1.1rem;border-radius:2rem;box-shadow:0 .5rem 1.5rem #0006}
+footer{padding-bottom:5rem}
+article.box[data-c=llm]{--c:#ffc53d}article.box[data-c=media]{--c:#ff5d8f}article.box[data-c=web]{--c:#27d3c3}
+article.box::before{display:block;margin:-1.4rem -1.4rem 1rem;padding:.5rem 1.4rem;font-size:1.6rem;border-radius:.5rem .5rem 0 0;background:color-mix(in srgb,var(--c) 28%,transparent)}
+article[data-c=llm]::before{content:"📄"}article[data-c=media]::before{content:"🎬"}article[data-c=web]::before{content:"📊"}
+.chat{display:flex;flex-direction:column;gap:.5rem;max-height:20rem;overflow-y:auto;margin:1rem 0}
+.chat p{background:var(--panel);padding:.7rem 1rem;border-radius:1rem;max-width:85%;align-self:flex-start}
+.chat p.me{align-self:flex-end;background:var(--accent);color:var(--on)}
 </style>
 </head>
 <body>
@@ -99,7 +118,7 @@ details p{padding-bottom:1rem;color:var(--muted)}
 </nav>
 
 <header>
-  <h1>I build AI systems that automate document, search and content work.</h1>
+  <h1>You bring the busywork. I build the AI that does it.</h1>
   <p>Freelance AI developer. I take a manual, repetitive process and turn it into working software.</p>
   <a class="btn" href="#contact">Discuss your project</a>
   <div class="flow">
@@ -114,6 +133,7 @@ details p{padding-bottom:1rem;color:var(--muted)}
     <div><span>Camera feed</span><b>to</b><span>Detected objects and gestures</span></div>
     <div><span>Your business idea</span><b>to</b><span>A working website or web app</span></div>
   </div>
+  <button type="button" id="flowmore" aria-expanded="false">Show more</button>
 </header>
 
 <div class="ticker" aria-hidden="true"><div><span>✦ Python</span><span>✦ FastAPI</span><span>✦ LLMs</span><span>✦ RAG</span><span>✦ CrewAI</span><span>✦ PyTorch</span><span>✦ TensorFlow</span><span>✦ OpenCV</span><span>✦ Whisper</span><span>✦ Docker</span><span>✦ AWS</span><span>✦ MongoDB</span><span>✦ Python</span><span>✦ FastAPI</span><span>✦ LLMs</span><span>✦ RAG</span><span>✦ CrewAI</span><span>✦ PyTorch</span><span>✦ TensorFlow</span><span>✦ OpenCV</span><span>✦ Whisper</span><span>✦ Docker</span><span>✦ AWS</span><span>✦ MongoDB</span></div></div>
@@ -175,26 +195,31 @@ details p{padding-bottom:1rem;color:var(--muted)}
     <div class="box"><h3>AI Developer</h3><small>Insansa Techknowledge, Aug 2025 to Apr 2026</small><p>Education AI: content generation, exam evaluation and career guidance.</p></div>
     <div class="box"><h3>AI Developer Intern</h3><small>Brainy Neurals, Sep 2024 to Sep 2025</small><p>Lip-sync, image generation, speech and vision pipelines.</p></div>
   </div>
-  <h3 style="margin:2rem 0 1rem">Education</h3>
-  <ul class="ach">
+  <details class="fold"><summary>Education</summary><ul class="ach">
     <li><strong>M.Tech in Computer Science (AI)</strong><span>IIIT Vadodara, 2023 to 2025. CGPA 9.59/10.</span></li>
     <li><strong>B.E. in Computer Engineering</strong><span>Saffrony Institute of Technology, 2019 to 2023. CGPA 9.18/10.</span></li>
-  </ul>
-  <h3 style="margin:2rem 0 1rem">Achievements</h3>
-  <ul class="ach">
+  </ul></details>
+  <details class="fold"><summary>Achievements</summary><ul class="ach">
     <li><strong>Double gold medalist</strong><span>M.Tech, IIIT Vadodara, 2023 to 2025. CGPA 9.59/10.</span></li>
     <li><strong>GATE qualified</strong><span>2022 and 2023.</span></li>
     <li><strong>Devang Mehta IT Awards</strong><span>Top 10, 2022.</span></li>
     <li><strong>Smart India Hackathon</strong><span>Winner, 2022.</span></li>
     <li><strong>JEE Mains qualified</strong><span>2019.</span></li>
     <li><strong>NDA written exam</strong><span>Qualified, 2018.</span></li>
-  </ul>
+  </ul></details>
   <h3 style="margin:2rem 0 1rem">Languages</h3>
-  <div class="grid">
+  <div class="grid langs">
     <div class="box"><h3>English</h3><p>Fluent</p></div>
     <div class="box"><h3>Hindi</h3><p>Fluent</p></div>
     <div class="box"><h3>Gujarati</h3><p>Native</p></div>
   </div>
+</section>
+
+<section id="ask">
+  <h2>Ask me a question</h2>
+  <p>Tap a question. These are preset answers, not a live AI.</p>
+  <div class="chat" aria-live="polite"><p>Hi! What would you like to know?</p></div>
+  <div class="filters"><button type="button" data-a="RAG chatbots, document and OCR automation, AI backends, voice and video pipelines, websites, agents, vision tools and dashboards.">What can you build?</button><button type="button" data-a="Yes. I have built tools at my job that turn handwritten notes into quizzes and help evaluate answer sheets.">Can you work with handwritten documents?</button><button type="button" data-a="Tell me your problem and what data you have. We agree on the scope, then I prototype the most important part first.">How do we start?</button><button type="button" data-a="No problem. Describe it on WhatsApp or email and I will tell you whether I can build it.">I need something not listed.</button></div>
 </section>
 
 <section id="contact">
@@ -205,6 +230,7 @@ details p{padding-bottom:1rem;color:var(--muted)}
     <a class="box" href="https://wa.me/919737600423" target="_blank" rel="noopener"><h3>WhatsApp</h3>Message me on +91 97376 00423</a>
   </div>
 </section>
+<a class="wa" href="https://wa.me/919737600423" target="_blank" rel="noopener">💬 WhatsApp</a>
 <footer>Nir Shah, Vadodara, India</footer>
 </div>
 <script>
@@ -212,9 +238,9 @@ const root=document.documentElement,btn=document.getElementById('theme');
 function setTheme(t){root.dataset.theme=t;btn.textContent=t==='light'?'Dark theme':'Light theme'}
 btn.onclick=()=>setTheme(root.dataset.theme==='light'?'dark':'light');
 const fs=document.querySelectorAll('[data-f]'),cards=document.querySelectorAll('[data-c]'),more=document.getElementById('more');
-let f='all',open=false;
-function show(){let n=0;cards.forEach(c=>{const ok=f==='all'||c.dataset.c===f;if(ok)n++;c.hidden=!ok||(!open&&n>6)});
-more.hidden=n<=6;more.textContent=open?'Show fewer':'Show more ('+(n-6)+')'}
+let f='all',open=false;const small=matchMedia('(max-width: 40rem)').matches,max=small?3:6;
+function show(){let n=0;cards.forEach(c=>{const ok=f==='all'||c.dataset.c===f;if(ok)n++;c.hidden=!ok||(!open&&n>max)});
+more.hidden=n<=max;more.textContent=open?'Show fewer':'Show more ('+(n-max)+')'}
 fs.forEach(b=>b.onclick=()=>{f=b.dataset.f;open=false;fs.forEach(x=>x.setAttribute('aria-pressed',x===b));show()});
 more.onclick=()=>{open=!open;show()};show();
 document.querySelectorAll('.slider').forEach(el=>{const bar=document.createElement('div');bar.className='arrows';
@@ -228,6 +254,25 @@ el.scrollTo({left:end?0:el.scrollLeft+el.clientWidth+16,behavior:'smooth'})},350
 const sb=document.querySelectorAll('[data-s]');
 sb.forEach(b=>b.onclick=()=>{sb.forEach(x=>x.setAttribute('aria-pressed',x===b));
 document.querySelectorAll('[data-p]').forEach(x=>x.hidden=x.dataset.p!==b.dataset.s)});
+const fm=document.getElementById('flowmore');
+fm.onclick=()=>{const on=document.querySelector('.flow').classList.toggle('all');fm.textContent=on?'Show less':'Show more';fm.setAttribute('aria-expanded',on)};
+function wrap(head,nodes,cls){const d=document.createElement('details'),m=document.createElement('summary');
+d.className=cls;head.before(d);m.append(cls==='sec'?head:head.textContent);if(cls!=='sec')head.remove();d.append(m,...nodes);return d}
+document.querySelectorAll('#about>h3').forEach(h=>{const n=[];let x=h.nextElementSibling;
+while(x&&!x.matches('h3,details')){n.push(x);x=x.nextElementSibling}wrap(h,n,'fold')});
+document.querySelectorAll('section').forEach(sec=>{const h=sec.querySelector(':scope>h2'),n=[];let x=h.nextSibling;
+while(x){n.push(x);x=x.nextSibling}const d=wrap(h,n,'sec');d.open=sec.id==='contact'});
+function openSec(id){const d=id&&document.getElementById(id)?.querySelector('details.sec');if(d)d.open=true}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>openSec(a.hash.slice(1))));
+openSec(location.hash.slice(1));
+const h1=document.querySelector('h1'),heads=[h1.textContent,'Stop doing it by hand. Let AI handle it.','Messy data in. Working product out.','From manual grind to AI on autopilot.'];
+function fit(){const now=h1.textContent;h1.style.minHeight='';let max=0;
+heads.forEach(t=>{h1.textContent=t;max=Math.max(max,h1.offsetHeight)});h1.textContent=now;h1.style.minHeight=max+'px'}
+fit();addEventListener('resize',fit);document.fonts?.ready.then(fit);
+let hi=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{hi=(hi+1)%heads.length;h1.textContent=heads[hi]},4000);
+const chat=document.querySelector('.chat');
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{[[b.textContent,'me'],[b.dataset.a,'']].forEach(([t,c])=>{
+const m=document.createElement('p');m.textContent=t;m.className=c;chat.append(m)});chat.scrollTop=chat.scrollHeight});
 </script>
 </body>
 </html>
