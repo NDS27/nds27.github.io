@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nir Shah, freelance AI developer</title>
+<meta name="description" content="Freelance AI developer building RAG chatbots, document and OCR automation, AI backends and voice and video pipelines.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101a33;--panel:#192650;--text:#eef1fb;--muted:#aeb8d8;--line:#33427a;--accent:#ffc53d;--on:#101a33}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f7fc;--panel:#fff;--text:#16203a;--muted:#4d5878;--line:#d3d8ea;--accent:#2742b8;--on:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
+.wrap{max-width:64rem;margin:auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;max-width:17ch}
+h2{font-size:2rem;margin-bottom:1.5rem}
+h3{font-size:1.3rem;margin-bottom:.35rem}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;padding-top:1.25rem}
+nav strong{margin-right:auto}
+nav a{color:var(--text);text-decoration:none}
+button,.btn{font:600 1rem "Source Sans 3",system-ui,sans-serif;border-radius:2rem;padding:.6rem 1.3rem;cursor:pointer}
+button{background:none;color:var(--text);border:1px solid var(--line)}
+.btn{display:inline-block;background:var(--accent);color:var(--on);text-decoration:none}
+header{padding:5rem 0 3rem}
+header p{max-width:36rem;margin:1.25rem 0 2rem;color:var(--muted);font-size:1.2rem}
+.flow{margin-top:3rem;border-top:2px solid var(--accent)}
+.flow div{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.flow span:first-child{color:var(--muted)}
+.flow b{color:var(--accent)}
+section{padding:3.5rem 0}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:.75rem;padding:1.4rem}
+.work{display:grid;grid-template-columns:14rem 1fr;gap:1.5rem;padding:1.75rem 0;border-top:1px solid var(--line)}
+.work small{display:block;color:var(--accent);font-size:.95rem;font-weight:600}
+.work p+p{color:var(--muted);font-size:1rem;margin-top:.5rem}
+ol{padding-left:1.25rem}
+li{margin-bottom:.6rem}
+a.box{text-decoration:none;color:var(--text);overflow-wrap:anywhere}
+a.box:hover{border-color:var(--accent)}
+footer{padding:2rem 0;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:40rem){.work{grid-template-columns:1fr;gap:.5rem}.flow div{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.blob{position:fixed;z-index:-1;width:28rem;height:28rem;border-radius:50%;filter:blur(110px);opacity:.28;background:#ff5d8f;top:-8rem;right:-8rem;animation:drift 14s ease-in-out infinite alternate}
+.blob+.blob{background:#27d3c3;top:auto;right:auto;bottom:-10rem;left:-10rem;animation-delay:-7s}
+@keyframes drift{to{transform:translate(-5rem,6rem) scale(1.25)}}
+h1{background:linear-gradient(90deg,var(--text),var(--accent),#ff5d8f,var(--text));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 10s linear infinite}
+@keyframes shine{to{background-position:300%}}
+.ticker{overflow:hidden;white-space:nowrap;padding:.8rem 0;border-block:1px solid var(--line);font-weight:600}
+.ticker div{display:inline-block;animation:slide 30s linear infinite}
+.ticker span{margin-right:2.5rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+.box{border-top:4px solid var(--c,var(--accent));transition:transform .2s}
+.box:hover{transform:translateY(-6px)}
+.grid>:nth-child(3n+2){--c:#ff5d8f}.grid>:nth-child(3n){--c:#27d3c3}
+.box small{display:block;color:var(--muted);font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.filters [aria-pressed=true]{background:var(--accent);color:var(--on)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:500 1.4rem "Bricolage Grotesque",system-ui,sans-serif;padding:1rem 0}
+details[open] summary{color:var(--accent)}
+details p{padding-bottom:1rem;color:var(--muted)}
+.grid.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem 0}
+.slider>*{flex:0 0 min(85%,20rem);scroll-snap-align:start}
+.arrows{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.5rem}
+.bento{display:grid;gap:1rem;grid-template-columns:repeat(6,1fr)}
+.svc{--c:#ffc53d;grid-column:span 2;position:relative;overflow:hidden;padding:1.5rem;border-radius:1.5rem;text-decoration:none;color:var(--text);background:linear-gradient(145deg,color-mix(in srgb,var(--c) 28%,var(--panel)),var(--panel) 70%);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);transition:transform .25s,box-shadow .25s}
+.svc:nth-child(3n+2){--c:#ff5d8f}.svc:nth-child(3n){--c:#27d3c3}
+.svc:nth-child(-n+2){grid-column:span 3}
+.svc:last-child{grid-column:span 6}
+.svc i{display:block;font-style:normal;font-size:2.4rem;margin-bottom:.75rem}
+.svc:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 1rem 2rem color-mix(in srgb,var(--c) 35%,transparent)}
+@media(max-width:46rem){.bento>.svc{grid-column:span 6}}
+.ach{list-style:none;padding:0;margin-bottom:1.5rem;border-left:3px solid var(--accent)}
+.ach li{padding:.2rem 0 .6rem 1.25rem;margin:0}
+.ach span{display:block;color:var(--muted)}
+.slider>*{flex-basis:100%}
+.grid.slider{scrollbar-width:none}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1rem}
+.steps button{border-radius:1rem;padding:1rem .5rem;background:var(--panel)}
+.steps i{display:block;font-style:normal;font-size:2rem}
+.steps [aria-pressed=true]{background:var(--accent);color:var(--on)}
+.panel{background:var(--panel);border-left:5px solid var(--accent);border-radius:1rem;padding:1.5rem}
+@media(max-width:40rem){.steps{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="blob"></div><div class="blob"></div>
+<div class="wrap">
+<nav>
+  <strong>Nir Shah</strong>
+  <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+  <button id="theme" type="button">Light theme</button>
+</nav>
+
+<header>
+  <h1>I build AI systems that automate document, search and content work.</h1>
+  <p>Freelance AI developer. I take a manual, repetitive process and turn it into working software.</p>
+  <a class="btn" href="#contact">Discuss your project</a>
+  <div class="flow">
+    <div><span>Handwritten pages</span><b>to</b><span>Summaries and quizzes</span></div>
+    <div><span>Answer sheets</span><b>to</b><span>Marks and topic feedback</span></div>
+    <div><span>Your documents</span><b>to</b><span>A chatbot that answers from them</span></div>
+    <div><span>A script</span><b>to</b><span>A narrated, captioned video</span></div>
+    <div><span>Messy data</span><b>to</b><span>A clean dashboard</span></div>
+    <div><span>Meeting recordings</span><b>to</b><span>Short written summaries</span></div>
+    <div><span>Long videos</span><b>to</b><span>Ready-to-post short clips</span></div>
+    <div><span>Resume and job description</span><b>to</b><span>Match score and tailored resume</span></div>
+    <div><span>Camera feed</span><b>to</b><span>Detected objects and gestures</span></div>
+    <div><span>Your business idea</span><b>to</b><span>A working website or web app</span></div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div><span>✦ Python</span><span>✦ FastAPI</span><span>✦ LLMs</span><span>✦ RAG</span><span>✦ CrewAI</span><span>✦ PyTorch</span><span>✦ TensorFlow</span><span>✦ OpenCV</span><span>✦ Whisper</span><span>✦ Docker</span><span>✦ AWS</span><span>✦ MongoDB</span><span>✦ Python</span><span>✦ FastAPI</span><span>✦ LLMs</span><span>✦ RAG</span><span>✦ CrewAI</span><span>✦ PyTorch</span><span>✦ TensorFlow</span><span>✦ OpenCV</span><span>✦ Whisper</span><span>✦ Docker</span><span>✦ AWS</span><span>✦ MongoDB</span></div></div>
+
+<section id="services">
+  <h2>What I can build for you</h2>
+  <div class="bento">
+    <a class="svc" href="#contact"><i aria-hidden="true">💬</i><h3>RAG search and chatbots</h3><p>Assistants that find and answer from your own content.</p></a>
+    <a class="svc" href="#contact"><i aria-hidden="true">📄</i><h3>Document and OCR automation</h3><p>Turn scans and handwriting into structured, usable data.</p></a>
+    <a class="svc" href="#contact"><i aria-hidden="true">⚙️</i><h3>AI backends and deployment</h3><p>FastAPI services, LLM integration, Docker and AWS.</p></a>
+    <a class="svc" href="#contact"><i aria-hidden="true">🎬</i><h3>Voice and video automation</h3><p>Voiceover, captions and rendering in one pipeline.</p></a>
+    <a class="svc" href="#contact"><i aria-hidden="true">🌐</i><h3>Websites and web apps</h3><p>Business sites, portfolios and AI-powered web applications.</p></a>
+    <a class="svc" href="#contact"><i aria-hidden="true">🤖</i><h3>Workflow automation and agents</h3><p>Multi-step tasks handled by cooperating AI agents.</p></a>
+    <a class="svc" href="#contact"><i aria-hidden="true">👁️</i><h3>Computer vision and speech</h3><p>Image segmentation, speech-to-text, summaries and lip-sync.</p></a>
+    <a class="svc" href="#contact"><i aria-hidden="true">📊</i><h3>Dashboards and data tools</h3><p>Trackers, scrapers and charts that keep you informed.</p></a>
+    <a class="svc" href="#contact"><i aria-hidden="true">✨</i><h3>Something else?</h3><p>Custom AI solutions built around your problem.</p></a>
+  </div>
+</section>
+
+<section id="work">
+  <h2>Things I’ve built</h2>
+  <div class="filters"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="llm" aria-pressed="false">LLM and documents</button><button type="button" data-f="media" aria-pressed="false">Vision, voice and video</button><button type="button" data-f="web" aria-pressed="false">Web and data</button></div>
+  <div class="grid">
+    <article class="box" data-c="web"><small>Built with a collaborator</small><h3>AlignIntel</h3><p>A web app that aligns a resume to a job description and generates the result as PDF or DOCX. <a href="https://alignintel.in" target="_blank" rel="noopener">Visit alignintel.in</a> It scores how well the two match and explains the result, so users can see what to improve before applying.</p><small>Python, FastAPI, Docker, AWS</small></article>
+    <article class="box" data-c="llm"><small>Done at job</small><h3>RAG chatbot</h3><p>A retrieval-augmented chatbot that answers using the platform’s own content. It retrieves the most relevant records first, then answers from them, so replies stay tied to real data.</p><small>Node.js, MongoDB Atlas Vector Search, Nomic embeddings</small></article>
+    <article class="box" data-c="llm"><small>Done at job</small><h3>Notes to summary and quiz</h3><p>Reads handwritten notes and uses cooperating AI agents to produce summaries and multiple-choice quizzes. Separate agents handle extraction, structuring and question writing, turning a stack of pages into revision material.</p><small>CrewAI, OCR, LLMs</small></article>
+    <article class="box" data-c="llm"><small>Done at job</small><h3>Answer sheet evaluation</h3><p>Marks handwritten answer sheets against rubrics generated from answer keys, with topic-wise feedback. Handles 100+ sheets per batch and resumes after interruptions. It was tested on real student data across multiple subjects.</p><small>OCR, Gemini, Python</small></article>
+    <article class="box" data-c="media"><small>Personal project</small><h3>Short video pipeline</h3><p>Produces vertical videos with voiceover, synced captions and sound effects. Audio can be reviewed before rendering. It builds 9:16 videos from a script in Hindi, Hinglish or English and logs each upload to a tracking sheet.</p><small>Python, FFmpeg, Sarvam and Gemini TTS</small></article>
+    <article class="box" data-c="llm"><small>Done at job</small><h3>AI career counselor</h3><p>Scores 20+ career domains for grade 10–12 students, explains the results and covers 500+ colleges. A configurable scoring engine in Python ranks the options, and separate endpoints show why each was suggested.</p><small>Python, FastAPI</small></article>
+    <article class="box" data-c="llm"><small>Smart India Hackathon 2022 winner</small><h3>University FAQ chatbot</h3><p>A multilingual chatbot with recommendations, speech output and incremental learning. It was built to answer common student questions by text or voice, in more than one language.</p><small>TensorFlow, Creme, Google Translate, PyQt5</small></article>
+    <article class="box" data-c="media"><small>Project</small><h3>Sign language translator</h3><p>Recognises hand gestures from a webcam in real time and turns them into text. It tracks hand landmarks frame by frame and classifies each gesture, helping bridge a communication gap.</p><small>TensorFlow, MediaPipe, OpenCV</small></article>
+    <article class="box" data-c="llm"><small>Done at job</small><h3>Academic content generator</h3><p>Creates notes, question banks and PowerPoint presentations for teachers. One platform covers several formats, and the language model behind it can be switched without rebuilding.</p><small>LLM APIs, Python</small></article>
+    <article class="box" data-c="media"><small>Done at job</small><h3>Lip-sync video generation</h3><p>Pipelines that improve audio and video sync across different speakers. The work focused on making mouth movement match speech naturally across varied faces and voices.</p><small>Deep learning, Python</small></article>
+    <article class="box" data-c="media"><small>Done at job</small><h3>Meeting summarizer</h3><p>Transcribes meeting audio and summarizes it. Long recordings become short written notes that are quicker to review and share.</p><small>Whisper, NVIDIA NeMo</small></article>
+    <article class="box" data-c="media"><small>Done at job</small><h3>Image generation and scoring</h3><p>Automated image generation with perceptual quality checks. Scoring each output automatically reduces the need to inspect every image by hand.</p><small>Stable Diffusion XL, LPIPS</small></article>
+    <article class="box" data-c="media"><small>Done at job</small><h3>Instance segmentation</h3><p>Tools that detect and outline individual objects in images. Each object gets its own mask, which supports counting, measuring and further analysis.</p><small>Computer vision</small></article>
+    <article class="box" data-c="web"><small>Done at job</small><h3>Stock prediction system</h3><p>Combines news sentiment with technical indicators to generate signals. It reads financial news with a language model and weighs that mood alongside price-based signals.</p><small>LLMs, Python</small></article>
+    <article class="box" data-c="web"><small>Personal project</small><h3>BSE/NSE market tracker</h3><p>Tracks Indian stocks in their all-time-high zone, with charts and filing summaries. It runs scheduled updates and summarizes company announcement PDFs on request.</p><small>FastAPI, SQLite, JavaScript</small></article>
+    <article class="box" data-c="media"><small>Personal project</small><h3>Auto clipper</h3><p>Finds promising short clips in long gameplay transcripts. It scans the transcript in overlapping windows, rates each moment and falls back to simple rules without a model.</p><small>Python, LLMs</small></article>
+    <article class="box" data-c="web"><small>Personal project</small><h3>Image metadata remover</h3><p>Inspects and strips hidden photo metadata entirely in the browser. Photos never leave your device, so location and camera details can be removed privately.</p><small>HTML, CSS, JavaScript</small></article>
+  </div>
+  <p style="text-align:center;margin-top:1.5rem"><button type="button" id="more"></button></p>
+</section>
+
+<section>
+  <h2>How we’d work together</h2>
+  <div class="steps"><button type="button" aria-pressed="true" data-s="0"><i aria-hidden="true">🗣️</i>1. Discuss</button><button type="button" aria-pressed="false" data-s="1"><i aria-hidden="true">🧪</i>2. Prototype</button><button type="button" aria-pressed="false" data-s="2"><i aria-hidden="true">🚀</i>3. Deliver</button><button type="button" aria-pressed="false" data-s="3"><i aria-hidden="true">🤝</i>4. Support</button></div>
+  <div class="panel" data-p="0"><h3>Discuss</h3><p>We talk through your problem, who will use the solution and what data you have.</p><p><strong>You get: a clear scope and plan.</strong></p></div>
+  <div class="panel" data-p="1" hidden><h3>Prototype</h3><p>I build the riskiest or most important part first, so you can try it and give feedback early.</p><p><strong>You get: a working demo.</strong></p></div>
+  <div class="panel" data-p="2" hidden><h3>Deliver</h3><p>I complete the system, test it with your examples, deploy it and walk you through it.</p><p><strong>You get: the finished product.</strong></p></div>
+  <div class="panel" data-p="3" hidden><h3>Support</h3><p>After handover, we agree on fixes, improvements and any ongoing help you need.</p><p><strong>You get: a point of contact.</strong></p></div>
+</section>
+
+<section id="about">
+  <h2>About me</h2>
+  <p>I’m an AI developer from Vadodara and a <strong>double gold medalist</strong>, with an M.Tech in Computer Science (AI) from IIIT Vadodara. I enjoy taking an idea all the way from messy data to a deployed product, especially in education, careers and finance.</p>
+  <h3 style="margin:2rem 0 1rem">Experience</h3>
+  <div class="grid slider">
+    <div class="box"><h3>AI Developer</h3><small>Insansa Techknowledge, Aug 2025 to Apr 2026</small><p>Education AI: content generation, exam evaluation and career guidance.</p></div>
+    <div class="box"><h3>AI Developer Intern</h3><small>Brainy Neurals, Sep 2024 to Sep 2025</small><p>Lip-sync, image generation, speech and vision pipelines.</p></div>
+  </div>
+  <h3 style="margin:2rem 0 1rem">Education</h3>
+  <ul class="ach">
+    <li><strong>M.Tech in Computer Science (AI)</strong><span>IIIT Vadodara, 2023 to 2025. CGPA 9.59/10.</span></li>
+    <li><strong>B.E. in Computer Engineering</strong><span>Saffrony Institute of Technology, 2019 to 2023. CGPA 9.18/10.</span></li>
+  </ul>
+  <h3 style="margin:2rem 0 1rem">Achievements</h3>
+  <ul class="ach">
+    <li><strong>Double gold medalist</strong><span>M.Tech, IIIT Vadodara, 2023 to 2025. CGPA 9.59/10.</span></li>
+    <li><strong>GATE qualified</strong><span>2022 and 2023.</span></li>
+    <li><strong>Devang Mehta IT Awards</strong><span>Top 10, 2022.</span></li>
+    <li><strong>Smart India Hackathon</strong><span>Winner, 2022.</span></li>
+    <li><strong>JEE Mains qualified</strong><span>2019.</span></li>
+    <li><strong>NDA written exam</strong><span>Qualified, 2018.</span></li>
+  </ul>
+  <h3 style="margin:2rem 0 1rem">Languages</h3>
+  <div class="grid">
+    <div class="box"><h3>English</h3><p>Fluent</p></div>
+    <div class="box"><h3>Hindi</h3><p>Fluent</p></div>
+    <div class="box"><h3>Gujarati</h3><p>Native</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact me</h2>
+  <div class="grid">
+    <a class="box" href="mailto:shahneerd@gmail.com"><h3>Email</h3>shahneerd@gmail.com</a>
+    <a class="box" href="https://linkedin.com/in/nds27" target="_blank" rel="noopener"><h3>LinkedIn</h3>linkedin.com/in/nds27</a>
+    <a class="box" href="https://wa.me/919737600423" target="_blank" rel="noopener"><h3>WhatsApp</h3>Message me on +91 97376 00423</a>
+  </div>
+</section>
+<footer>Nir Shah, Vadodara, India</footer>
+</div>
+<script>
+const root=document.documentElement,btn=document.getElementById('theme');
+function setTheme(t){root.dataset.theme=t;btn.textContent=t==='light'?'Dark theme':'Light theme'}
+btn.onclick=()=>setTheme(root.dataset.theme==='light'?'dark':'light');
+const fs=document.querySelectorAll('[data-f]'),cards=document.querySelectorAll('[data-c]'),more=document.getElementById('more');
+let f='all',open=false;
+function show(){let n=0;cards.forEach(c=>{const ok=f==='all'||c.dataset.c===f;if(ok)n++;c.hidden=!ok||(!open&&n>6)});
+more.hidden=n<=6;more.textContent=open?'Show fewer':'Show more ('+(n-6)+')'}
+fs.forEach(b=>b.onclick=()=>{f=b.dataset.f;open=false;fs.forEach(x=>x.setAttribute('aria-pressed',x===b));show()});
+more.onclick=()=>{open=!open;show()};show();
+document.querySelectorAll('.slider').forEach(el=>{const bar=document.createElement('div');bar.className='arrows';
+[['Previous',-1],['Next',1]].forEach(([t,d])=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+b.onclick=()=>el.scrollBy({left:d*el.firstElementChild.offsetWidth,behavior:'smooth'});bar.append(b)});el.after(bar);
+let paused=false;const box=[el,bar];
+box.forEach(x=>{x.onmouseenter=x.onfocusin=()=>paused=true;x.onmouseleave=x.onfocusout=()=>paused=false});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(paused)return;
+const end=el.scrollLeft+el.clientWidth>=el.scrollWidth-5;
+el.scrollTo({left:end?0:el.scrollLeft+el.clientWidth+16,behavior:'smooth'})},3500)});
+const sb=document.querySelectorAll('[data-s]');
+sb.forEach(b=>b.onclick=()=>{sb.forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('[data-p]').forEach(x=>x.hidden=x.dataset.p!==b.dataset.s)});
+</script>
+</body>
+</html>
